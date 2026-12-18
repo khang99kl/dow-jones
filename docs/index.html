@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dow jones — DJIA 30-component toolkit, breadth &amp; momentum CLI</title>
+<meta name="description" content="dow jones CLI: open-source Python toolkit for the Dow Jones Industrial Average — 30 components, advancers vs decliners breadth, momentum and index snapshot from one bundled CSV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0b0e;--panel:#111319;--line:#232733;--ink:#f0ebdf;--mut:#969184;--acc:#6b8cff;--up:#3ddc97;--dn:#ff6270}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 500px at 80% -10%,rgba(107,140,255,.14),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(107,140,255,.06),transparent 60%)}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px;position:relative}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line)}
+.brand{font-family:'Playfair Display',serif;font-weight:900;font-size:20px;letter-spacing:.02em;text-decoration:none}
+.brand span{color:var(--acc)}
+.navright{display:flex;gap:10px;align-items:center}
+.iconbtn{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.02);color:var(--ink);cursor:pointer;transition:.2s;text-decoration:none}
+.iconbtn:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-1px)}
+.masthead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:18px 0;border-bottom:3px double var(--line)}
+.masthead .edition{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.dateline{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;padding:54px 0 40px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);border:1px solid rgba(107,140,255,.35);padding:6px 12px;border-radius:2px;background:rgba(107,140,255,.06)}
+.badge i{width:6px;height:6px;background:var(--acc);border-radius:50%;display:inline-block}
+h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(46px,7vw,88px);line-height:.98;letter-spacing:-.02em;margin:22px 0 20px}
+h1 .ital{display:block;font-style:italic;font-weight:500;font-size:.44em;color:var(--mut);letter-spacing:0;margin-top:10px}
+.hero p.lede{font-size:18px;color:#c4bfb3;max-width:560px;margin:0 0 30px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;font-weight:600;font-size:14px;text-decoration:none;border-radius:3px;border:1px solid var(--acc);background:var(--acc);color:#07080b;transition:.2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(107,140,255,.25)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--acc)}
+.quote{border-left:1px solid var(--line);padding-left:32px}
+.quote .k{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.18em;color:var(--mut);text-transform:uppercase}
+.quote .big{font-family:'Playfair Display',serif;font-size:clamp(36px,4.4vw,56px);font-weight:700;line-height:1.05;margin:10px 0 4px}
+.quote .chg{color:var(--up);font-family:'IBM Plex Mono',monospace;font-size:15px}
+.qstats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+.qstats div{background:var(--panel);padding:14px 16px}
+.qstats small{display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.qstats b{font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:600}
+.rule{display:flex;align-items:center;gap:14px;margin:10px 0 0;color:var(--mut);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.rule::before,.rule::after{content:"";height:1px;background:var(--line);flex:1}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:30px}
+.sechead h2{font-family:'Playfair Display',serif;font-size:clamp(28px,3.6vw,42px);margin:0;font-weight:700}
+.sechead .num{font-family:'IBM Plex Mono',monospace;color:var(--acc);font-size:12px;letter-spacing:.16em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{background:var(--panel);padding:28px 26px;transition:.25s}
+.card:hover{background:#151924}
+.card .idx{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:.18em}
+.card h3{font-family:'Playfair Display',serif;font-size:22px;margin:12px 0 8px;font-weight:700}
+.card p{color:var(--mut);font-size:14.5px;margin:0}
+.term{background:#07080b;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:28px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.termbar{display:flex;align-items:center;gap:8px;padding:11px 16px;border-bottom:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--mut)}
+.termbar i{width:9px;height:9px;border-radius:50%;background:#2a2f3d;display:inline-block}
+.termbar span{margin-left:8px;letter-spacing:.1em}
+pre{margin:0;padding:20px 22px;font-family:'IBM Plex Mono',monospace;font-size:13.5px;line-height:1.85;overflow-x:auto;color:#d7d3c8}
+pre .p{color:var(--acc)}pre .c{color:#666b78}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.demohead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.demohead h3{margin:0;font-family:'Playfair Display',serif;font-size:22px;font-weight:700}
+.demohead .meta{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--mut);letter-spacing:.08em}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.pill{cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--mut);font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;padding:7px 12px;border-radius:2px;transition:.2s}
+.pill:hover{color:var(--ink);border-color:var(--acc)}
+.pill.on{background:var(--acc);border-color:var(--acc);color:#07080b;font-weight:600}
+.breadth{padding:22px 24px 6px;display:flex;flex-wrap:wrap;gap:28px;align-items:baseline}
+.breadth .bnum{font-family:'Playfair Display',serif;font-size:44px;font-weight:900;line-height:1}
+.breadth .blab{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.breadth .up{color:var(--up)}.breadth .dn{color:var(--dn)}
+.brow{display:grid;grid-template-columns:120px 1fr 90px 110px 80px;gap:14px;align-items:center;padding:14px 24px;border-top:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:13px;transition:.2s}
+.brow:hover{background:rgba(107,140,255,.05)}
+.brow .tk{font-weight:600;font-size:14px}
+.brow .nm{font-family:Inter,sans-serif;color:var(--mut);font-size:13px}
+.brow .nm span{display:block}
+.barrow{height:10px;background:#0b0d12;position:relative;border-radius:1px;overflow:hidden}
+.barrow i{position:absolute;top:0;bottom:0;display:block;border-radius:1px}
+.barrow i.pos{left:50%;background:linear-gradient(90deg,rgba(61,220,151,.45),var(--up))}
+.barrow i.neg{right:50%;background:linear-gradient(270deg,rgba(255,98,112,.45),var(--dn))}
+.barrow::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#2c3140}
+.brow .last{text-align:right}
+.brow .chg{text-align:right;font-weight:600}
+.brow .chg.pos{color:var(--up)}.brow .chg.neg{color:var(--dn)}
+.mom{font-size:10px;letter-spacing:.1em;text-transform:uppercase;text-align:right;color:var(--mut)}
+.demo-foot{padding:14px 24px;border-top:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--mut);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.markets p{color:#c4bfb3;font-size:16px;max-width:820px;margin:0}
+.markets .tickers{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.markets .tickers span{border:1px solid var(--line);padding:8px 14px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);background:var(--panel)}
+.faq details{border-top:1px solid var(--line);padding:18px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-family:'Playfair Display',serif;font-size:19px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--acc);font-family:'IBM Plex Mono',monospace;font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--mut);font-size:15px;margin:10px 0 0;max-width:760px}
+footer{padding:34px 0 46px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mut);font-size:13px}
+footer .mono{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#0a0b0e;font-family:'IBM Plex Mono',monospace;font-size:12px;padding:10px 18px;border-radius:3px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:30px}.quote{border-left:0;border-top:1px solid var(--line);padding:24px 0 0}.grid3{grid-template-columns:1fr}.brow{grid-template-columns:84px 1fr 74px}.brow .nm{display:none}.brow .mom{display:none}}
+@media(max-width:560px){.wrap{padding:0 18px}.masthead{display:none}}
+</style>
+<link rel="canonical" href="https://khang99kl.github.io/dow-jones/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="dow jones — DJIA 30-component toolkit, breadth &amp; momentum CLI">
+<meta property="og:description" content="dow jones CLI: open-source Python toolkit for the Dow Jones Industrial Average — 30 components, advancers vs decliners breadth, momentum and index snapshot from one bundled CSV.">
+<meta property="og:url" content="https://khang99kl.github.io/dow-jones/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Dow Jones", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "url": "https://khang99kl.github.io/dow-jones/", "description": "dow jones CLI: open-source Python toolkit for the Dow Jones Industrial Average — 30 components, advancers vs decliners breadth, momentum and index snapshot from one bundled CSV.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://opensource.org/licenses/MIT", "keywords": "dow jones, nasdaq, s&p 500, dow jones, hang seng index"}</script>
+</head>
+<body id="top">
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="#top">Dow<span>/</span>Jones CLI</a>
+    <nav class="navright" aria-label="Community links">
+      <a class="iconbtn" href="https://t.me/yyexe" target="_blank" rel="noopener" aria-label="Telegram @yyexe" title="Telegram @yyexe">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M21.94 3.3c.3-.1.6.2.5.5l-3.2 15.1c-.1.5-.6.7-1 .4l-4.6-3.4-2.4 2.3c-.3.3-.8.1-.8-.3v-4.3l8.9-8.1c.2-.2 0-.5-.3-.3l-10.9 6.8-4.3-1.4c-.7-.2-.7-.9 0-1.2L21.94 3.3z"/></svg>
+      </a>
+      <button class="iconbtn" id="discordBtn" type="button" title="Discord: yyexee (click to copy)" aria-label="Discord: yyexee (click to copy)">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><title>Discord: yyexee (click to copy)</title><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.3 18.3 0 0 0-5.48 0c-.17-.39-.41-.87-.63-1.25a.08.08 0 0 0-.08-.04c-1.71.3-3.35.81-4.89 1.52a.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06c0 .02.01.04.03.05a19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11c-.65-.25-1.27-.55-1.87-.9a.08.08 0 0 1 0-.13l.37-.29a.07.07 0 0 1 .08-.01 14.2 14.2 0 0 0 12.06 0 .07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6.01-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42 0-1.34.96-2.43 2.16-2.43 1.21 0 2.18 1.1 2.16 2.43 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.09-2.16-2.42 0-1.34.96-2.43 2.16-2.43 1.21 0 2.18 1.1 2.16 2.43 0 1.33-.95 2.42-2.16 2.42z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="masthead">
+    <div class="edition">Vol. 01 · Markets Desk · Open Source</div>
+    <div class="dateline">Python CLI · Offline CSV · No API key</div>
+  </div>
+
+  <section class="hero" style="border-bottom:0;padding-top:44px">
+    <div>
+      <span class="badge"><i></i>NYSE · Dow Jones Industrial Average</span>
+      <h1>dow jones<span class="ital">industrial average toolkit, in one command.</span></h1>
+      <p class="lede">Thirty DJIA components, index level, 1-day and 30-day change, advancers vs decliners breadth and a momentum read per component — all from one bundled CSV, no API key required.</p>
+      <div class="ctas">
+        <a class="btn" href="#demo">Open the breadth board</a>
+        <a class="btn ghost" href="#quickstart">Quick start ↓</a>
+      </div>
+    </div>
+    <aside class="quote" aria-label="Sample CLI output">
+      <div class="k">Sample output · scan</div>
+      <div class="big">43,512.18</div>
+      <div class="chg">▲ +0.41% · DJIA</div>
+      <div class="qstats">
+        <div><small>Breadth</small><b>18 up / 12 down</b></div>
+        <div><small>30-day change</small><b style="color:var(--up)">+3.2%</b></div>
+        <div><small>Top component</small><b>AAPL +1.9%</b></div>
+        <div><small>Command</small><b>scan</b></div>
+      </div>
+    </aside>
+  </section>
+
+  <div class="rule">Quick start · copy, paste, run</div>
+  <div class="term" id="quickstart">
+    <div class="termbar"><i></i><i></i><i></i><span>bash — dow-jones</span></div>
+<pre><span class="c"># 1. clone &amp; install</span>
+git clone https://github.com/khang99kl/dow-jones
+cd dow-jones
+pip install -r requirements.txt
+
+<span class="c"># 2. scan the bundled DJIA snapshot</span>
+<span class="p">$</span> python -m dow_jones scan
+<span class="c">DJIA 43,512.18  +0.41%  |  18 up / 12 down  |  30d +3.2%  |  top: AAPL +1.9%</span></pre>
+  </div>
+
+  <section>
+    <div class="sechead"><h2>What it does</h2><span class="num">§ 01</span></div>
+    <div class="grid3">
+      <article class="card"><div class="idx">01 / SNAPSHOT</div><h3>30 DJIA components</h3><p>A daily snapshot of the thirty Dow Jones Industrial Average names — ticker, company, last price and percent change — carried inside the repo.</p></article>
+      <article class="card"><div class="idx">02 / BREADTH</div><h3>Index level &amp; breadth</h3><p>Index level, 1-day and 30-day change plus advancers vs decliners, so you can see whether the tape is broad or carried by a handful of names.</p></article>
+      <article class="card"><div class="idx">03 / MOMENTUM</div><h3>Momentum per component</h3><p>Every component gets a momentum read, making it easy to separate the leaders from the laggards in a single terminal pass.</p></article>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="sechead"><h2>Live breadth board</h2><span class="num">§ 02 · reads data/dow-jones.csv</span></div>
+    <div class="demo">
+      <div class="demohead">
+        <div><h3>Bundled DJIA snapshot</h3><div class="meta" id="demoMeta">10 constituents in CSV · computed in your browser</div></div>
+        <div class="controls">
+          <button class="pill on" data-filter="all" type="button">All</button>
+          <button class="pill" data-filter="up" type="button">Advancers</button>
+          <button class="pill" data-filter="down" type="button">Decliners</button>
+          <button class="pill" id="sortBtn" type="button">Sort: % change</button>
+        </div>
+      </div>
+      <div class="breadth" id="breadth"></div>
+      <div id="rows"></div>
+      <div class="demo-foot"><span id="footLeft">Source: data/dow-jones.csv</span><span>Breadth = advancers ÷ constituents in the bundled CSV</span></div>
+    </div>
+  </section>
+
+  <section class="markets">
+    <div class="sechead"><h2>Markets &amp; indices</h2><span class="num">§ 03</span></div>
+    <p>Covers the Dow Jones Industrial Average (DJIA) and its 30 US large caps. For breadth context, pair the snapshot with the broader <strong>S&amp;P 500</strong>, the tech-heavy <strong>Nasdaq</strong> Composite and global gauges such as the <strong>Hang Seng Index</strong> and Nikkei 225.</p>
+    <div class="tickers"><span>Dow Jones Industrial Average</span><span>S&amp;P 500</span><span>Nasdaq</span><span>Hang Seng Index</span><span>Nikkei 225</span></div>
+  </section>
+
+  <section class="faq">
+    <div class="sechead"><h2>FAQ</h2><span class="num">§ 04</span></div>
+    <details open><summary>What is the Dow Jones Industrial Average?</summary><p>A price-weighted index of 30 large US companies. This CLI reads a bundled snapshot of its components and derives breadth and momentum from the same file.</p></details>
+    <details><summary>Do I need an API key?</summary><p>No. The bundled daily CSV works offline — clone the repo, install, and run the scan command.</p></details>
+    <details><summary>How is breadth calculated?</summary><p>Breadth is the share of components in the snapshot that closed higher. In the live demo above, the number comes straight from data/dow-jones.csv: seven advancers out of ten rows gives 70%.</p></details>
+    <details><summary>Is this investment advice?</summary><p>No. Educational use only.</p></details>
+  </section>
+
+  <footer>
+    <span>Educational use only. Not investment advice.</span>
+    <span class="mono">dow-jones · python -m dow_jones scan</span>
+  </footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var rows=[
+    {t:"AAPL",n:"Apple",last:228.4,chg:1.9},
+    {t:"MSFT",n:"Microsoft",last:436.1,chg:0.8},
+    {t:"NVDA",n:"NVIDIA",last:141.3,chg:2.1},
+    {t:"JPM",n:"JPMorgan",last:248.2,chg:0.4},
+    {t:"V",n:"Visa",last:312.8,chg:-0.2},
+    {t:"UNH",n:"UnitedHealth",last:512.3,chg:0.6},
+    {t:"HD",n:"Home Depot",last:412.7,chg:-0.5},
+    {t:"GS",n:"Goldman Sachs",last:587.4,chg:1.1},
+    {t:"CAT",n:"Caterpillar",last:388.9,chg:0.3},
+    {t:"MCD",n:"McDonalds",last:296.2,chg:-0.4}
+  ];
+  var state={filter:"all",sort:"chg"};
+  var maxAbs=Math.max.apply(null,rows.map(function(r){return Math.abs(r.chg);}));
+  var elRows=document.getElementById("rows"), elBreadth=document.getElementById("breadth"), sortBtn=document.getElementById("sortBtn");
+  function fmtLast(v){return "$"+v.toFixed(2);}
+  function render(){
+    var up=rows.filter(function(r){return r.chg>0;}).length;
+    var dn=rows.filter(function(r){return r.chg<0;}).length;
+    var pct=Math.round(up/rows.length*100);
+    elBreadth.innerHTML='<div><div class="blab">Breadth</div><div class="bnum"><span class="up">'+up+'</span> up <span style="color:#3a3f4e">/</span> <span class="dn">'+dn+'</span> down</div></div>'+
+      '<div><div class="blab">Advancers share</div><div class="bnum">'+pct+'%</div></div>'+
+      '<div><div class="blab">Top mover</div><div class="bnum" style="font-size:28px">'+rows.slice().sort(function(a,b){return b.chg-a.chg;})[0].t+' <span class="up" style="font-family:\'IBM Plex Mono\',monospace;font-size:16px">+'+rows.slice().sort(function(a,b){return b.chg-a.chg;})[0].chg.toFixed(1)+'%</span></div></div>';
+    var list=rows.filter(function(r){
+      if(state.filter==="up")return r.chg>0;
+      if(state.filter==="down")return r.chg<0;
+      return true;
+    });
+    list.sort(function(a,b){return state.sort==="chg"?b.chg-a.chg:a.last-b.last;});
+    elRows.innerHTML=list.map(function(r){
+      var w=Math.abs(r.chg)/maxAbs*50;
+      var cls=r.chg>=0?"pos":"neg";
+      return '<div class="brow">'+
+        '<div class="tk">'+r.t+'<div class="nm"><span>'+r.n+'</span></div></div>'+
+        '<div class="barrow"><i class="'+cls+'" style="width:'+w.toFixed(1)+'%"></i></div>'+
+        '<div class="last">'+fmtLast(r.last)+'</div>'+
+        '<div class="chg '+cls+'">'+(r.chg>0?"+":"")+r.chg.toFixed(1)+'%</div>'+
+        '<div class="mom">'+(r.chg>0?"upward":r.chg<0?"downward":"flat")+'</div>'+
+      '</div>';
+    }).join("");
+    document.getElementById("demoMeta").textContent=rows.length+" constituents in CSV · breadth "+pct+"% · computed in your browser";
+  }
+  document.querySelectorAll("[data-filter]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      document.querySelectorAll("[data-filter]").forEach(function(b){b.classList.remove("on");});
+      btn.classList.add("on");
+      state.filter=btn.getAttribute("data-filter");
+      render();
+    });
+  });
+  sortBtn.addEventListener("click",function(){
+    state.sort=state.sort==="chg"?"last":"chg";
+    sortBtn.textContent=state.sort==="chg"?"Sort: % change":"Sort: last price";
+    render();
+  });
+  render();
+
+  var toast=document.getElementById("toast");
+  function showToast(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){toast.classList.remove("show");},1800);}
+  document.getElementById("discordBtn").addEventListener("click",function(){
+    function ok(){showToast("Copied Discord: yyexee");}
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText("yyexee").then(ok,fallback);}
+      else{fallback();}
+    }catch(e){fallback();}
+    function fallback(){
+      var ta=document.createElement("textarea");ta.value="yyexee";ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");}catch(e){}
+      ta.remove();ok();
+    }
+  });
+})();
+</script>
+</body>
+</html>
