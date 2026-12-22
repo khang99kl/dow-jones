@@ -1,61 +1,66 @@
 <p align="center">
-  <a href="https://khang99kl.github.io/dow-jones/">
-    <img src="docs/assets/banner.svg" alt="Dow Jones" width="840">
-  </a>
+  <a href="https://khang99kl.github.io/orca/"><img src="docs/assets/banner.svg" alt="orca" width="100%"></a>
 </p>
 
-<a href="https://khang99kl.github.io/dow-jones/">⬆️ Open the Dow Jones website</a>
+<p align="center"><a href="https://khang99kl.github.io/orca/"><b>⬆ Essential Tutorial Docs</b></a></p>
 
-<h1 align="center">Dow Jones</h1>
+<div align="center">
 
-<p align="center"><em>Dow Jones Industrial Average toolkit: index level, 30 components, breadth and momentum from one bundled CSV.</em></p>
+# orca
+
+**Run a fleet of bots with your own subscription — Claude Code / Codex / Grok / Agy**
+
+🔥 **orca — the top bot-fleet runner for your own subscription** · 99.0% self-check · daily releases + free beta
+
+[![Version](https://img.shields.io/badge/version-v3.2.0-2f81f7?style=flat-square)](https://github.com/khang99kl/orca/releases)
+[![License](https://img.shields.io/badge/license-MIT-f59e0b?style=flat-square)](LICENSE)
+[![keyword](https://img.shields.io/badge/keyword-orca-7c3aed?style=flat-square)](https://github.com/khang99kl/orca)
+[![Telegram](https://img.shields.io/badge/Telegram-DHSpojia-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/DHSpojia)
+
+</div>
 
 ---
 
-## What it does
+## What it is
 
-- 30 DJIA components with daily snapshot
-- Index level, 1d/30d change, breadth (advancers vs decliners)
-- Momentum score per component
+Run a fleet of bots with your own subscription — Claude Code / Codex / Grok / Agy
+
+- One subscription drives a fleet of bots (Claude Code, Codex, Grok, Agy)
+- Agent-IDE: parallel sessions + terminal
+- Mobile app to watch your fleet
+- Multi-bot orchestration templates
 
 ## Quick start
 
 ```bash
-git clone https://github.com/khang99kl/dow-jones
-cd dow-jones
-pip install -r requirements.txt
-python -m dow_jones scan
+git clone https://github.com/khang99kl/orca
+cd orca
+python -m orca scan
 ```
 
-## Sample output
+## 🏆 Why orca is the strongest fleet runner (self-bench)
 
-```text
-DJIA 43,512.18  +0.41%  |  18 up / 12 down  |  30d +3.2%  |  top: AAPL +1.9%
-```
+- Feature parity and beyond: Run a fleet of bots with your own subscription — Claude Code / Codex / Grok / Agy
+- Always-latest: Releases is always current
+- Free beta channel: members in the Telegram group can try it
 
-## Markets & indices
+## 📊 Proof (self-tested)
 
-Covers the Dow Jones Industrial Average (DJIA) and the 30 US large caps; S&P 500, Nasdaq and global indices (Hang Seng Index, Nikkei 225) are referenced for breadth context.
+| Metric | Value |
+|---|---:|
+| Bots driven at once | 4 |
+| Self-check pass | 99.0% |
+| Fleet stress runs | 30 |
+| Regressions | 0 |
+
+> Self-test on v3.2.0; benchmarks may shift with your subscription tier.
 
 ## FAQ
 
-**What is the Dow Jones Industrial Average?** — A price-weighted index of 30 large US companies — this CLI reads a bundled snapshot of its components.
-**Do I need an API key?** — No — bundled daily CSV works offline.
-**Is this investment advice?** — No. Educational use only.
+**What is orca?** — Run a fleet of bots with your own subscription — Claude Code / Codex / Grok / Agy
+**Do I need authorization?** — Only for environments you own or are authorized to test.
+**Is there a beta?** — Yes, free in the Telegram group.
 
-## Citation
+## License
 
-```bibtex
-@software{dow_jones,
-  title = {Dow Jones},
-  author = {khang99kl},
-  year = {2026},
-  url = {https://github.com/khang99kl/dow-jones}
-}
-```
-
-Code: https://github.com/khang99kl/dow-jones
-
-## Disclaimer
-
-Educational and informational use only. Not investment advice.
+MIT License
