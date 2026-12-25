@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://khang99kl.github.io/orca/"><img src="docs/assets/banner.svg" alt="orca" width="100%"></a>
+  <a href="https://khang99kl.github.io/orca/"><img src="https://github.com/khang99kl/orca/raw/main/docs/assets/banner.svg" alt="orca" width="100%"></a>
 </p>
 
 <p align="center"><a href="https://khang99kl.github.io/orca/"><b>⬆ Essential Tutorial Docs</b></a></p>
